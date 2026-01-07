@@ -1,0 +1,27 @@
+#include <iostream>
+using namespace std;
+bool SearchIn2DMat(int mat[5][5], int target){
+    int n = 5;
+    int m = 5;
+    
+    int r = 0, c = n - 1;
+    while(r < m && c >= 0){
+        if(target == mat[r][c]){
+            return true;
+        }else if(target < mat[r][c]){
+            c--;
+        }else{
+            r++;
+        }
+    }
+    return false;
+}
+
+int main()
+{
+    int mat[5][5] = {{1,4,7,11,15}, {2,5,8,12,13}, {3,6,9,16,22}, {10,13,14,17,24}, {18,21,23,26,30}};
+    int target = 5;
+    cout << SearchIn2DMat(mat, target);
+
+    return 0;
+}
